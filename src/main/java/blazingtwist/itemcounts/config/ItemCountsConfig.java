@@ -132,16 +132,16 @@ public class ItemCountsConfig implements ConfigData {
 			return enabled ^ toggleKeyActive ^ wasHoldKeyDown;
 		}
 
-		public void handleKeys(Window window) {
+		public void handleKeys() {
 			if (toggleKeyCode > 0) {
-				boolean toggleKeyDown = InputConstants.isKeyDown(window, toggleKeyCode);
+				boolean toggleKeyDown = InputConstants.isKeyDown(toggleKeyCode);
 				if (toggleKeyDown && !wasToggleKeyDown) {
 					toggleKeyActive = !toggleKeyActive;
 				}
 				wasToggleKeyDown = toggleKeyDown;
 			}
 			if (holdKeyCode > 0) {
-				wasHoldKeyDown = InputConstants.isKeyDown(window, holdKeyCode);
+				wasHoldKeyDown = InputConstants.isKeyDown(holdKeyCode);
 			}
 		}
 

@@ -3,7 +3,6 @@ package blazingtwist.itemcounts;
 import blazingtwist.itemcounts.config.AutoConfigKeybind;
 import blazingtwist.itemcounts.config.ItemCountsConfig;
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.AutoConfigClient;
 import me.shedaniel.autoconfig.ConfigHolder;
@@ -45,8 +44,8 @@ public class ItemCounts implements ClientModInitializer {
 			ConfigEntryBuilder entry = ConfigEntryBuilder.create();
 			int keyCode = getUnsafe(field, config, -1);
 			int keyDefCode = getUnsafe(field, defaults, -1);
-			InputConstants.Key key = InputConstants.Type.KEYSYM.getOrCreate(keyCode);
-			InputConstants.Key keyDef = InputConstants.Type.KEYSYM.getOrCreate(keyDefCode);
+			InputConstants.Key key = InputConstants.Type.KEYBOARD.getOrCreate(keyCode);
+			InputConstants.Key keyDef = InputConstants.Type.KEYBOARD.getOrCreate(keyDefCode);
 
 			return Collections.singletonList(entry
 					.startKeyCodeField(Component.translatable(i13n), keyCode > 0 ? key : InputConstants.UNKNOWN)
@@ -79,13 +78,12 @@ public class ItemCounts implements ClientModInitializer {
 
 	private static void registerKeybindListener() {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			Window window = client.getWindow();
 			ItemCountsConfig config = configHolder.get();
-			config.hotbar_relativeToHotbarConfig.handleKeys(window);
-			config.mainHand_relativeToCrosshairConfig.handleKeys(window);
-			config.mainHand_relativeToHotbarConfig.handleKeys(window);
-			config.offHand_relativeToCrosshairConfig.handleKeys(window);
-			config.offHand_relativeToHotbarConfig.handleKeys(window);
+			config.hotbar_relativeToHotbarConfig.handleKeys();
+			config.mainHand_relativeToCrosshairConfig.handleKeys();
+			config.mainHand_relativeToHotbarConfig.handleKeys();
+			config.offHand_relativeToCrosshairConfig.handleKeys();
+			config.offHand_relativeToHotbarConfig.handleKeys();
 		});
 	}
 }
