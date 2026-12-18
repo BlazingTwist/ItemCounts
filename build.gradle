@@ -25,10 +25,10 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-	implementation("me.shedaniel.cloth:cloth-config-fabric:[26.0,27.0)") {
+	implementation("me.shedaniel.cloth:cloth-config-fabric:[26.2,26.3)") {
 		exclude(group: "net.fabricmc.fabric-api")
 	}
-	implementation("com.terraformersmc:modmenu:[18.0,19.0)") {
+	implementation("com.terraformersmc:modmenu:[20.0,21.0)") {
 		exclude group: "net.fabricmc.fabric-api"
 	}
 

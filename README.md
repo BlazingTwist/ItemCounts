@@ -1,7 +1,7 @@
 # ItemCounts
 
 A Minecraft [Fabric](https://fabricmc.net/) mod that displays the total amount of items in your hotbar.  
-Built for version 26.1
+Built for version 26.2
 
 [Curseforge release](https://www.curseforge.com/minecraft/mc-mods/item-counts-fabric)  
 [Modrinth release](https://modrinth.com/mod/item-counts)
