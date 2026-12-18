@@ -5,7 +5,6 @@ import blazingtwist.itemcounts.config.ItemCountsConfig;
 import blazingtwist.itemcounts.util.ColorHelper;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -126,12 +125,11 @@ public abstract class InGameHudMixin {
 			"Lnet/minecraft/client/gui/GuiGraphicsExtractor;" +
 			"I" +
 			"I" +
-			"Lnet/minecraft/client/DeltaTracker;" +
 			"Lnet/minecraft/world/entity/player/Player;" +
 			"Lnet/minecraft/world/item/ItemStack;" +
 			"I" +
 			")V", at = @At("TAIL"), order = 999)
-	public void onRenderHotbarItem(GuiGraphicsExtractor context, int x, int y, DeltaTracker tickCounter, Player player, ItemStack stack, int seed, CallbackInfo info) {
+	public void onRenderHotbarItem(GuiGraphicsExtractor context, int x, int y, Player player, ItemStack stack, int seed, CallbackInfo info) {
 		if (stack.isEmpty()) {
 			return;
 		}
@@ -156,7 +154,6 @@ public abstract class InGameHudMixin {
 					"Lnet/minecraft/client/gui/GuiGraphicsExtractor;" +
 					"I" +
 					"I" +
-					"Lnet/minecraft/client/DeltaTracker;" +
 					"Lnet/minecraft/world/entity/player/Player;" +
 					"Lnet/minecraft/world/item/ItemStack;" +
 					"I" +
@@ -174,7 +171,7 @@ public abstract class InGameHudMixin {
 			)
 	)
 	private void onBefore_drawHotbarItem_call_drawItemInSlot(
-			GuiGraphicsExtractor context, int x, int y, DeltaTracker tickCounter, Player player, ItemStack stack, int seed, CallbackInfo info
+			GuiGraphicsExtractor context, int x, int y, Player player, ItemStack stack, int seed, CallbackInfo info
 	) {
 		ItemCounts.mixin_drawItemCalledFromRenderHotbarItem = true;
 	}
